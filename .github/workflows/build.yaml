@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: docker compose up -d --wait
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: 'false'
@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: 'false'
@@ -66,11 +66,11 @@ jobs:
     needs: [test, lint]
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: v22.17.1
       - name: setup golang
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           cache: 'false'
           go-version-file: go.mod
@@ -82,7 +82,7 @@ jobs:
           key: go-cache-${{ runner.os }}-${{hashFiles('go.sum')}}
       - name: Download Go modules
         run: go mod download
-      - uses: cycjimmy/semantic-release-action@v6
+      - uses: cycjimmy/semantic-release-action@v8
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
           BRANCH: ${{ github.ref_name }}
