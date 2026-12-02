@@ -7,8 +7,8 @@ updates:
       interval: daily
       time: "00:00"
     commit-message:
-      prefix: deps
-      prefix-development: deps
+      prefix: build
+      prefix-development: build
       include: scope
     groups:
       go-modules:
@@ -25,8 +25,8 @@ updates:
       interval: daily
       time: "00:00"
     commit-message:
-      prefix-development: deps
-      prefix: deps
+      prefix-development: ci
+      prefix: ci
       include: scope
     groups:
       github-actions:
